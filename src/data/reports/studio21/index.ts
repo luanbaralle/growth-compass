@@ -8,6 +8,7 @@ import { studio21Julho } from "./julho";
 import { studio21Agosto } from "./agosto";
 import { studio21Setembro } from "./setembro";
 import { studio21Outubro } from "./outubro";
+import { studio21Novembro } from "./novembro";
 import type { ReportCompany, ReportMonth } from "../types";
 
 export const studio21Reports: ReportCompany = {
@@ -26,6 +27,7 @@ export const studio21Reports: ReportCompany = {
     studio21Agosto,
     studio21Setembro,
     studio21Outubro,
+    studio21Novembro,
   ],
 };
 
