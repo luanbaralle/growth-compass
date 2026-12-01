@@ -32,6 +32,7 @@ import { Route as OsIndexRouteImport } from './routes/os/index'
 import { Route as OsLoginRouteImport } from './routes/os/login'
 import { Route as ProjetosNobreRouteImport } from './routes/projetos/nobre'
 import { Route as ProjetosPousadaRouteImport } from './routes/projetos/pousada'
+import { Route as PropostaTaygrillRouteImport } from './routes/proposta/taygrill'
 import { Route as PropostasSlugRouteImport } from './routes/propostas/$slug'
 import { Route as SolucoesIndexRouteImport } from './routes/solucoes/index'
 import { Route as SolucoesGoogleAdsRouteImport } from './routes/solucoes/google-ads'
@@ -201,6 +202,11 @@ const ProjetosNobreRoute = ProjetosNobreRouteImport.update({
 const ProjetosPousadaRoute = ProjetosPousadaRouteImport.update({
   id: '/projetos/pousada',
   path: '/projetos/pousada',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PropostaTaygrillRoute = PropostaTaygrillRouteImport.update({
+  id: '/proposta/taygrill',
+  path: '/proposta/taygrill',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PropostasSlugRoute = PropostasSlugRouteImport.update({
@@ -510,6 +516,7 @@ export interface FileRoutesByFullPath {
   '/os/login': typeof OsLoginRoute
   '/projetos/nobre': typeof ProjetosNobreRoute
   '/projetos/pousada': typeof ProjetosPousadaRoute
+  '/proposta/taygrill': typeof PropostaTaygrillRoute
   '/propostas/$slug': typeof PropostasSlugRouteWithChildren
   '/solucoes/google-ads': typeof SolucoesGoogleAdsRoute
   '/solucoes/landing-pages': typeof SolucoesLandingPagesRoute
@@ -587,6 +594,7 @@ export interface FileRoutesByTo {
   '/os/login': typeof OsLoginRoute
   '/projetos/nobre': typeof ProjetosNobreRoute
   '/projetos/pousada': typeof ProjetosPousadaRoute
+  '/proposta/taygrill': typeof PropostaTaygrillRoute
   '/solucoes/google-ads': typeof SolucoesGoogleAdsRoute
   '/solucoes/landing-pages': typeof SolucoesLandingPagesRoute
   '/solucoes/meta-ads': typeof SolucoesMetaAdsRoute
@@ -665,6 +673,7 @@ export interface FileRoutesById {
   '/os/login': typeof OsLoginRoute
   '/projetos/nobre': typeof ProjetosNobreRoute
   '/projetos/pousada': typeof ProjetosPousadaRoute
+  '/proposta/taygrill': typeof PropostaTaygrillRoute
   '/propostas/$slug': typeof PropostasSlugRouteWithChildren
   '/solucoes/google-ads': typeof SolucoesGoogleAdsRoute
   '/solucoes/landing-pages': typeof SolucoesLandingPagesRoute
@@ -747,6 +756,7 @@ export interface FileRouteTypes {
     | '/os/login'
     | '/projetos/nobre'
     | '/projetos/pousada'
+    | '/proposta/taygrill'
     | '/propostas/$slug'
     | '/solucoes/google-ads'
     | '/solucoes/landing-pages'
@@ -824,6 +834,7 @@ export interface FileRouteTypes {
     | '/os/login'
     | '/projetos/nobre'
     | '/projetos/pousada'
+    | '/proposta/taygrill'
     | '/solucoes/google-ads'
     | '/solucoes/landing-pages'
     | '/solucoes/meta-ads'
@@ -901,6 +912,7 @@ export interface FileRouteTypes {
     | '/os/login'
     | '/projetos/nobre'
     | '/projetos/pousada'
+    | '/proposta/taygrill'
     | '/propostas/$slug'
     | '/solucoes/google-ads'
     | '/solucoes/landing-pages'
@@ -978,6 +990,7 @@ export interface RootRouteChildren {
   CasesSlugRoute: typeof CasesSlugRoute
   ProjetosNobreRoute: typeof ProjetosNobreRoute
   ProjetosPousadaRoute: typeof ProjetosPousadaRoute
+  PropostaTaygrillRoute: typeof PropostaTaygrillRoute
   PropostasSlugRoute: typeof PropostasSlugRouteWithChildren
   SolucoesGoogleAdsRoute: typeof SolucoesGoogleAdsRoute
   SolucoesLandingPagesRoute: typeof SolucoesLandingPagesRoute
@@ -1154,6 +1167,13 @@ declare module '@tanstack/react-router' {
       path: '/projetos/pousada'
       fullPath: '/projetos/pousada'
       preLoaderRoute: typeof ProjetosPousadaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/proposta/taygrill': {
+      id: '/proposta/taygrill'
+      path: '/proposta/taygrill'
+      fullPath: '/proposta/taygrill'
+      preLoaderRoute: typeof PropostaTaygrillRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/propostas/$slug': {
@@ -1719,6 +1739,7 @@ const rootRouteChildren: RootRouteChildren = {
   CasesSlugRoute: CasesSlugRoute,
   ProjetosNobreRoute: ProjetosNobreRoute,
   ProjetosPousadaRoute: ProjetosPousadaRoute,
+  PropostaTaygrillRoute: PropostaTaygrillRoute,
   PropostasSlugRoute: PropostasSlugRouteWithChildren,
   SolucoesGoogleAdsRoute: SolucoesGoogleAdsRoute,
   SolucoesLandingPagesRoute: SolucoesLandingPagesRoute,

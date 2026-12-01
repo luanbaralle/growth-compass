@@ -11,6 +11,10 @@ import {
   isSaudeCiaReferenceProposal,
   SaudeCiaReferenceProposalPage,
 } from "./SaudeCiaReferenceProposalPage";
+import {
+  isTayGrillReferenceProposal,
+  TayGrillReferenceProposalPage,
+} from "./TayGrillReferenceProposalPage";
 import { ProposalDraftBanner, R1PublicProposalPage } from "./R1PublicProposalPage";
 
 export { ProposalDraftBanner } from "./R1PublicProposalPage";
@@ -24,6 +28,9 @@ export function PublicProposalPage({ proposal }: { proposal: Proposal }) {
   }
   if (isArchGeniusReferenceProposal(proposal)) {
     return <ArchGeniusReferenceProposalPage proposal={proposal} />;
+  }
+  if (isTayGrillReferenceProposal(proposal)) {
+    return <TayGrillReferenceProposalPage proposal={proposal} />;
   }
   return <R1PublicProposalPage proposal={proposal} />;
 }

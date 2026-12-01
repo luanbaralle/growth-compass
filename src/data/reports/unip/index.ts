@@ -5,6 +5,7 @@ import { unipJulho } from "./julho";
 import { unipAgosto } from "./agosto";
 import { unipSetembro } from "./setembro";
 import { unipOutubro } from "./outubro";
+import { unipNovembro } from "./novembro";
 import type { ReportCompany, ReportMonth } from "../types";
 
 export const unipReports: ReportCompany = {
@@ -17,7 +18,7 @@ export const unipReports: ReportCompany = {
   carouselImages: [printMobile, printAdsSerp],
   carouselStyle: "card",
   conversionLabel: "Conversões",
-  months: [unipJulho, unipAgosto, unipSetembro, unipOutubro],
+  months: [unipJulho, unipAgosto, unipSetembro, unipOutubro, unipNovembro],
 };
 
 export function getUnipMonth(slug: string): ReportMonth | undefined {
