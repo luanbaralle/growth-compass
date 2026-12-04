@@ -77,11 +77,13 @@ export function buildLandingMockup(input: {
   heroTitle: string;
   heroSubtitle?: string;
 }): ProposalLandingMockup {
-  const shortName = input.companyName.split(/\s+/).slice(0, 2).join(" ");
+  const companyName = input.companyName?.trim() || "Raise One";
+  const heroTitle = input.heroTitle?.trim() || "Proposta comercial";
+  const shortName = companyName.split(/\s+/).slice(0, 2).join(" ");
   return {
-    headline: input.heroTitle.includes(shortName)
-      ? input.heroTitle
-      : `${shortName} — ${input.heroTitle.replace(/^Projeto de Aceleração — /, "")}`,
+    headline: heroTitle.includes(shortName)
+      ? heroTitle
+      : `${shortName} — ${heroTitle.replace(/^Projeto de Aceleração — /, "")}`,
     subheadline:
       input.heroSubtitle ??
       "Solução especializada para quem busca resultado com confiança e atendimento próximo.",

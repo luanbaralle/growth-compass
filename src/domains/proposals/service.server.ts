@@ -67,8 +67,8 @@ export async function enrichProposalForDisplay(proposal: Proposal): Promise<Prop
         content.landingMockup ??
         buildLandingMockup({
           companyName: proposal.company_name,
-          heroTitle: content.hero.title,
-          heroSubtitle: content.hero.subtitle,
+          heroTitle: content.hero?.title ?? proposal.title,
+          heroSubtitle: content.hero?.subtitle,
         }),
     },
   };

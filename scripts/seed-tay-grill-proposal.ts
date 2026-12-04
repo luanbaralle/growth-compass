@@ -36,7 +36,7 @@ async function main() {
   const content = {
     hero: {
       eyebrow: TAY_GRILL_REFERENCE.hero.eyebrow,
-      title: TAY_GRILL_REFERENCE.hero.headline,
+      title: TAY_GRILL_REFERENCE.hero.headlineLines.join(" "),
       subtitle: TAY_GRILL_REFERENCE.hero.lead,
     },
     sections: [],
@@ -45,7 +45,7 @@ async function main() {
       whatsappMessage: TAY_GRILL_REFERENCE.cta.message,
     },
     pricing: TAY_GRILL_PRICING,
-    templateVersion: "tay-grill-reference-v2",
+    templateVersion: "tay-grill-pitch-v3",
   };
 
   if (existing) {
