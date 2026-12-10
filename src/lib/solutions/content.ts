@@ -2,6 +2,7 @@ import type { HomeFaqItem } from "@/lib/home/content";
 import type { NextStepLink } from "@/components/marketing/shared/NextSteps";
 import type { LucideIcon } from "lucide-react";
 import {
+  BedDouble,
   Building2,
   Clapperboard,
   Code2,
@@ -76,6 +77,16 @@ export const solutionCategories: SolutionCategory[] = [
     title: "Aquisição",
     description: "Geramos demanda qualificada nos canais certos para o seu mercado.",
     items: [
+      {
+        slug: "hospedagens",
+        title: "Hospedagens",
+        benefit: "Aquisição de hóspedes",
+        description:
+          "Estrutura integrada para pousadas e hotéis: estratégia, identidade, fotografia, landing page e Google Ads.",
+        icon: BedDouble,
+        href: "/solucoes/hospedagens",
+        available: true,
+      },
       {
         slug: "google-ads",
         title: "Google Ads",

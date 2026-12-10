@@ -14,8 +14,10 @@ import { diagnosticoSeo } from "@/lib/diagnostico/content";
 import { tecnologiaSeo } from "@/lib/tecnologia/content";
 import { estimateWordCount } from "@/lib/blog/helpers";
 import { blogOg } from "@/lib/blog/images";
+import { hospedagensFaq, hospedagensPath, hospedagensSeo } from "@/lib/hospedagens/content";
 import {
   articleSchema,
+  breadcrumbSchema,
   buildPageHead,
   caseStudySchema,
   faqSchema,
@@ -294,6 +296,47 @@ export function blogArticleSchemas(slug: string): JsonLdObject[] {
     schemas.push(faqSchema(article.faq));
   }
   return schemas;
+}
+
+export function hospedagensSeoHead(ogImage?: string) {
+  return buildPageHead({
+    title: hospedagensSeo.title,
+    description: hospedagensSeo.description,
+    path: hospedagensPath,
+    ogImage,
+    keywords: [
+      "pousadas",
+      "hotéis",
+      "hospedagem",
+      "google ads para pousadas",
+      "baixada santista",
+      "aquisição de hóspedes",
+      "colônia fem",
+    ],
+  });
+}
+
+export function hospedagensSchemas(): JsonLdObject[] {
+  return [
+    organizationSchema(),
+    webPageSchema({
+      title: hospedagensSeo.title,
+      description: hospedagensSeo.description,
+      path: hospedagensPath,
+    }),
+    serviceSchema({
+      name: "Sistema de aquisição para hospedagens",
+      description: hospedagensSeo.description,
+      path: hospedagensPath,
+      category: "Aquisição para hospedagens",
+    }),
+    breadcrumbSchema([
+      { name: "Home", path: "/" },
+      { name: "Soluções", path: "/solucoes" },
+      { name: "Hospedagens", path: hospedagensPath },
+    ]),
+    faqSchema(hospedagensFaq),
+  ];
 }
 
 export function segmentSeoHead(input: { title: string; description: string; slug: string }) {

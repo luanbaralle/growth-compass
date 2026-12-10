@@ -16,6 +16,7 @@ export function getPublicSitemapEntries(): SitemapEntry[] {
     { path: "/programa-de-crescimento", changefreq: "monthly", priority: 0.95 },
     { path: "/solucoes", changefreq: "weekly", priority: 0.9 },
     { path: "/solucoes/google-ads", changefreq: "monthly", priority: 0.85 },
+    { path: "/solucoes/hospedagens", changefreq: "monthly", priority: 0.9 },
     { path: "/solucoes/meta-ads", changefreq: "monthly", priority: 0.85 },
     { path: "/solucoes/landing-pages", changefreq: "monthly", priority: 0.85 },
     { path: "/solucoes/producao-de-conteudo", changefreq: "monthly", priority: 0.85 },

@@ -264,6 +264,7 @@ export const solutionsMenu: HomeNavGroup[] = [
   {
     title: "Aquisição",
     links: [
+      { label: "Hospedagens", href: "/solucoes/hospedagens" },
       { label: "Google Ads", href: "/solucoes/google-ads" },
       { label: "Meta Ads", href: "/solucoes/meta-ads" },
       { label: "Landing Pages", href: "/solucoes/landing-pages" },
@@ -296,6 +297,7 @@ export const footerLinks = {
     { label: "Carreiras", href: "#" },
   ],
   solucoes: [
+    { label: "Hospedagens", href: "/solucoes/hospedagens" },
     { label: "Google Ads", href: "/solucoes/google-ads" },
     { label: "Meta Ads", href: "/solucoes/meta-ads" },
     { label: "Landing Pages", href: "/solucoes/landing-pages" },

@@ -2738,3 +2738,31 @@
   }
 }
 
+@keyframes hosp-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .hosp-rise {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  .hosp-rise.is-in {
+    animation: hosp-rise 0.7s ease forwards;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+

@@ -25,6 +25,12 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://raiseone.com.br/solucoes/hospedagens</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
     <loc>https://raiseone.com.br/solucoes/meta-ads</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>monthly</changefreq>

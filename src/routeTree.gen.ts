@@ -36,6 +36,7 @@ import { Route as PropostaTaygrillRouteImport } from './routes/proposta/taygrill
 import { Route as PropostasSlugRouteImport } from './routes/propostas/$slug'
 import { Route as SolucoesIndexRouteImport } from './routes/solucoes/index'
 import { Route as SolucoesGoogleAdsRouteImport } from './routes/solucoes/google-ads'
+import { Route as SolucoesHospedagensRouteImport } from './routes/solucoes/hospedagens'
 import { Route as SolucoesLandingPagesRouteImport } from './routes/solucoes/landing-pages'
 import { Route as SolucoesMetaAdsRouteImport } from './routes/solucoes/meta-ads'
 import { Route as SolucoesProducaoDeConteudoRouteImport } from './routes/solucoes/producao-de-conteudo'
@@ -222,6 +223,11 @@ const SolucoesIndexRoute = SolucoesIndexRouteImport.update({
 const SolucoesGoogleAdsRoute = SolucoesGoogleAdsRouteImport.update({
   id: '/solucoes/google-ads',
   path: '/solucoes/google-ads',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SolucoesHospedagensRoute = SolucoesHospedagensRouteImport.update({
+  id: '/solucoes/hospedagens',
+  path: '/solucoes/hospedagens',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SolucoesLandingPagesRoute = SolucoesLandingPagesRouteImport.update({
@@ -519,6 +525,7 @@ export interface FileRoutesByFullPath {
   '/proposta/taygrill': typeof PropostaTaygrillRoute
   '/propostas/$slug': typeof PropostasSlugRouteWithChildren
   '/solucoes/google-ads': typeof SolucoesGoogleAdsRoute
+  '/solucoes/hospedagens': typeof SolucoesHospedagensRoute
   '/solucoes/landing-pages': typeof SolucoesLandingPagesRoute
   '/solucoes/meta-ads': typeof SolucoesMetaAdsRoute
   '/solucoes/producao-de-conteudo': typeof SolucoesProducaoDeConteudoRoute
@@ -596,6 +603,7 @@ export interface FileRoutesByTo {
   '/projetos/pousada': typeof ProjetosPousadaRoute
   '/proposta/taygrill': typeof PropostaTaygrillRoute
   '/solucoes/google-ads': typeof SolucoesGoogleAdsRoute
+  '/solucoes/hospedagens': typeof SolucoesHospedagensRoute
   '/solucoes/landing-pages': typeof SolucoesLandingPagesRoute
   '/solucoes/meta-ads': typeof SolucoesMetaAdsRoute
   '/solucoes/producao-de-conteudo': typeof SolucoesProducaoDeConteudoRoute
@@ -676,6 +684,7 @@ export interface FileRoutesById {
   '/proposta/taygrill': typeof PropostaTaygrillRoute
   '/propostas/$slug': typeof PropostasSlugRouteWithChildren
   '/solucoes/google-ads': typeof SolucoesGoogleAdsRoute
+  '/solucoes/hospedagens': typeof SolucoesHospedagensRoute
   '/solucoes/landing-pages': typeof SolucoesLandingPagesRoute
   '/solucoes/meta-ads': typeof SolucoesMetaAdsRoute
   '/solucoes/producao-de-conteudo': typeof SolucoesProducaoDeConteudoRoute
@@ -759,6 +768,7 @@ export interface FileRouteTypes {
     | '/proposta/taygrill'
     | '/propostas/$slug'
     | '/solucoes/google-ads'
+    | '/solucoes/hospedagens'
     | '/solucoes/landing-pages'
     | '/solucoes/meta-ads'
     | '/solucoes/producao-de-conteudo'
@@ -836,6 +846,7 @@ export interface FileRouteTypes {
     | '/projetos/pousada'
     | '/proposta/taygrill'
     | '/solucoes/google-ads'
+    | '/solucoes/hospedagens'
     | '/solucoes/landing-pages'
     | '/solucoes/meta-ads'
     | '/solucoes/producao-de-conteudo'
@@ -915,6 +926,7 @@ export interface FileRouteTypes {
     | '/proposta/taygrill'
     | '/propostas/$slug'
     | '/solucoes/google-ads'
+    | '/solucoes/hospedagens'
     | '/solucoes/landing-pages'
     | '/solucoes/meta-ads'
     | '/solucoes/producao-de-conteudo'
@@ -993,6 +1005,7 @@ export interface RootRouteChildren {
   PropostaTaygrillRoute: typeof PropostaTaygrillRoute
   PropostasSlugRoute: typeof PropostasSlugRouteWithChildren
   SolucoesGoogleAdsRoute: typeof SolucoesGoogleAdsRoute
+  SolucoesHospedagensRoute: typeof SolucoesHospedagensRoute
   SolucoesLandingPagesRoute: typeof SolucoesLandingPagesRoute
   SolucoesMetaAdsRoute: typeof SolucoesMetaAdsRoute
   SolucoesProducaoDeConteudoRoute: typeof SolucoesProducaoDeConteudoRoute
@@ -1195,6 +1208,13 @@ declare module '@tanstack/react-router' {
       path: '/solucoes/google-ads'
       fullPath: '/solucoes/google-ads'
       preLoaderRoute: typeof SolucoesGoogleAdsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/solucoes/hospedagens': {
+      id: '/solucoes/hospedagens'
+      path: '/solucoes/hospedagens'
+      fullPath: '/solucoes/hospedagens'
+      preLoaderRoute: typeof SolucoesHospedagensRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/solucoes/landing-pages': {
@@ -1742,6 +1762,7 @@ const rootRouteChildren: RootRouteChildren = {
   PropostaTaygrillRoute: PropostaTaygrillRoute,
   PropostasSlugRoute: PropostasSlugRouteWithChildren,
   SolucoesGoogleAdsRoute: SolucoesGoogleAdsRoute,
+  SolucoesHospedagensRoute: SolucoesHospedagensRoute,
   SolucoesLandingPagesRoute: SolucoesLandingPagesRoute,
   SolucoesMetaAdsRoute: SolucoesMetaAdsRoute,
   SolucoesProducaoDeConteudoRoute: SolucoesProducaoDeConteudoRoute,
