@@ -15,7 +15,7 @@ export const coloniaFemCaseDataPolicy = {
 export const coloniaFem: Case = {
   slug: "colonia-fem",
   title: "Pousada Colônia FEM",
-  subtitle: "Identidade · Landing · Vídeo · Google Ads. Primeira semana.",
+  subtitle: "Identidade · Landing · Vídeo · Google Ads. De outubro a dezembro.",
   client: "Pousada Colônia FEM · Itanhaém",
   industry: "Hospedagem",
   category: "Hospedagem",
@@ -60,22 +60,22 @@ export const coloniaFem: Case = {
   typography: { heading: "EB Garamond", body: "Lato" },
   metrics: [
     {
-      value: "37",
-      label: "Contatos na primeira semana",
+      value: "551",
+      label: "Contatos no período",
       context:
-        "Contatos gerados na primeira semana da campanha de Google Ads, no período de 16 a 23 de outubro de 2026.",
+        "Conversões da campanha de Google Ads entre 15 de outubro e 10 de dezembro de 2026. Cada contato parte do clique no WhatsApp da pousada.",
     },
     {
-      value: "168",
+      value: "1.310",
       label: "Cliques na campanha",
       context:
-        "Cliques registrados na campanha no mesmo intervalo de sete dias.",
+        "Pessoas que clicaram no anúncio depois de buscar hospedagem, no mesmo intervalo.",
     },
     {
-      value: "7 dias",
-      label: "Primeira semana",
+      value: "R$ 4,15",
+      label: "Custo por contato",
       context:
-        "Recorte inicial da operação, ainda no primeiro mês. A estrutura digital já estava no ar; a gestão segue em andamento.",
+        "Custo médio por conversão no período. A campanha segue em operação.",
     },
   ],
   nextProjects: [],
@@ -102,7 +102,7 @@ export const coloniaFem: Case = {
       phase: "04",
       title: "Google Ads e mensuração",
       description:
-        "Campanha de busca para quem pesquisa hospedagem na região, com eventos de conversão nos CTAs de WhatsApp e acompanhamento da primeira semana de gestão.",
+        "Campanha de busca para quem pesquisa hospedagem na região, com eventos de conversão nos CTAs de WhatsApp e gestão contínua desde o lançamento.",
     },
   ],
   marketing: {
@@ -124,7 +124,7 @@ export const coloniaFem: Case = {
       "Fotografia própria, vídeo comercial, acomodações, lazer, localização e um caminho claro para o WhatsApp. A landing reúne a experiência da Colônia FEM para quem chega pela busca.",
     landingScrollHint: "Explore a página completa",
     resultsIntro:
-      "Primeira semana analisada, de 16 a 23 de outubro de 2026. A campanha gerou 37 contatos e 168 cliques. No mesmo período, a cliente relatou movimentação alta no WhatsApp da pousada. A operação segue em andamento.",
+      "De 15 de outubro a 10 de dezembro de 2026, a campanha gerou 551 contatos e 1.310 cliques, a R$ 4,15 por contato. A operação segue em andamento.",
     whyItWorkedTitle: "Como o sistema foi estruturado",
     whyItWorkedIntro:
       "O projeto não é uma tática isolada. É a integração de apresentação, produção, mídia e mensuração no caminho da busca ao contato.",
@@ -152,7 +152,7 @@ export const coloniaFem: Case = {
       {
         title: "Interações mensuradas",
         description:
-          "Os CTAs de WhatsApp disparam eventos de conversão no Google Ads. A campanha passa a ter acompanhamento desde a primeira semana.",
+          "Os CTAs de WhatsApp disparam eventos de conversão no Google Ads. A campanha acompanha cada contato desde o lançamento.",
       },
       {
         title: "Gestão depois da publicação",
@@ -168,9 +168,9 @@ export const coloniaFem: Case = {
       { label: "Fotografia e vídeo", hint: "experiência visual", kind: "system" },
       { label: "WhatsApp", hint: "contato com a pousada", kind: "conversion" },
     ],
-    lessonsTitle: "O que a primeira semana mostrou",
+    lessonsTitle: "O que esses dois meses mostraram",
     lessonsIntro:
-      "Ainda no primeiro mês de operação. O que a abertura do canal já indica para a sequência do trabalho.",
+      "A campanha segue no ar. O que a operação já indica para a sequência do trabalho.",
     lessonsLearned: [
       {
         title: "A demanda pode ser capturada no momento da busca",
@@ -215,7 +215,7 @@ export const coloniaFem: Case = {
         { label: "Fotografia e vídeo", hint: "Produção da Raise One integrada à página" },
         { label: "Google Ads", hint: "Campanha de busca em operação" },
         { label: "Mensuração e WhatsApp", hint: "Interações acompanhadas até o contato" },
-        { label: "Primeira semana", hint: "37 contatos e 168 cliques em 7 dias" },
+        { label: "Google Ads em operação", hint: "551 contatos e 1.310 cliques, a R$ 4,15 por contato" },
       ],
     },
     transformClosing:
@@ -227,7 +227,7 @@ export const coloniaFem: Case = {
       { label: "Fotografia", hint: "Captação fotográfica realizada pela equipe da Raise One" },
       { label: "Google Ads", hint: "Estruturação e publicação da campanha de busca" },
       { label: "Mensuração", hint: "Eventos de conversão e acompanhamento das interações" },
-      { label: "Gestão e otimização", hint: "Acompanhamento inicial da campanha e evolução da estratégia" },
+      { label: "Gestão e otimização", hint: "Acompanhamento contínuo da campanha e evolução da estratégia" },
     ],
     deliverablesIntro:
       "As entregas existem juntas: identidade, apresentação, produção, mídia e mensuração no mesmo sistema de aquisição.",
@@ -244,9 +244,9 @@ export const coloniaFem: Case = {
     lead:
       "Construímos uma experiência digital para apresentar a pousada, conectamos a página ao Google Ads e implementamos a mensuração das interações para transformar buscas por hospedagem em oportunidades de contato.",
     heroMetrics: [
-      { value: "37", label: "Contatos" },
-      { value: "168", label: "Cliques" },
-      { value: "7 dias", label: "Primeira semana" },
+      { value: "551", label: "Contatos" },
+      { value: "1.310", label: "Cliques" },
+      { value: "R$ 4,15", label: "Por contato" },
     ],
     ctaLabel: "Quero estruturar minha aquisição",
     ctaHref: "/diagnostico",
@@ -254,7 +254,7 @@ export const coloniaFem: Case = {
       client: ["Pousada Colônia FEM"],
       segment: "Hospedagem · Itanhaém, SP",
       services: ["Identidade, landing e audiovisual", "Google Ads e mensuração"],
-      period: "Outubro de 2026 · Em andamento",
+      period: "Out. a dez. 2026",
     },
   },
 };
