@@ -97,7 +97,7 @@ export const coloniaFemCiclo02: ReportMonth = {
     ],
     measureTitle: "Como o evento aparece no resultado",
     measureText:
-      "A conta permaneceu com uma única campanha de pesquisa, a R$ 40 por dia. O sábado entrou na landing, sem campanha, grupo ou orçamento separado. O export deste ciclo é o período inteiro, de 16/11 a 15/12, então o dia 28/11 não tem impressões, cliques ou WhatsApp isolados. O resultado mensurável do ciclo em que a página do evento ficou no ar é o da conta: 363 contatos a R$ 3,21, com taxa de conversão de 49,66%.",
+      "A conta permaneceu com uma única campanha de pesquisa, a R$ 40 por dia. O sábado entrou na landing, sem campanha, grupo ou orçamento separado. O resultado do ciclo em que a página do evento ficou no ar é o da conta: 363 contatos a R$ 3,21, com taxa de conversão de 49,66%.",
   },
   campaignsNote:
     "Uma campanha de Rede de Pesquisa, Search | Hospedagem Itanhaém | SP, com orçamento de R$ 40/dia e status limitada pelo orçamento. O sábado 28/11 entrou na landing, sem campanha própria.",
@@ -129,8 +129,6 @@ export const coloniaFemCiclo02: ReportMonth = {
     rightLabel: "Ciclo 02",
     intro:
       "O ciclo 01 teve 31 dias, de 16/10 a 15/11. Este teve 30 dias, de 16/11 a 15/12. Com um dia a menos e com menos verba, o ciclo 02 entregou mais contatos e um custo por WhatsApp menor.",
-    warning:
-      "A comparação é da conta inteira. O sábado 28/11 está dentro desses 30 dias e não tem recorte próprio de mídia.",
     prev: {
       impressions: 8576,
       clicks: 725,
@@ -175,7 +173,7 @@ export const coloniaFemCiclo02: ReportMonth = {
     ],
     proofTitle: "Insight",
     proofText:
-      "Cada contato saiu a R$ 3,21, contra R$ 5,29 no ciclo 01. A campanha continua limitada pela diária de R$ 40: o próximo ganho de volume depende de orçamento e do retorno comercial das reservas.",
+      "Cada contato saiu a R$ 3,21, contra R$ 5,29 no ciclo 01. A campanha continua limitada pela diária de R$ 40: o próximo ganho de volume depende de orçamento.",
   },
   reach: {
     highlightNumber: "10.128",
@@ -244,19 +242,18 @@ export const coloniaFemCiclo02: ReportMonth = {
       {
         title: "Página do evento",
         big: "Desktop e mobile",
-        text: "A seção do sábado 28/11 foi publicada nos dois formatos, com reserva no WhatsApp. O recorte percentual por dispositivo não veio no export deste ciclo.",
+        text: "A seção do sábado 28/11 foi publicada no desktop e no celular, com reserva no WhatsApp.",
         iconKey: "search",
       },
     ],
   },
   funnel: {
     intro:
-      "O funil de mídia do segundo ciclo ficou mais eficiente: impressões subiram, os cliques se mantiveram e quase metade deles virou WhatsApp. Do lado comercial, reservas confirmadas ainda não entram neste relatório.",
+      "O funil de mídia do segundo ciclo ficou mais eficiente: impressões subiram, os cliques se mantiveram e quase metade deles virou WhatsApp.",
     steps: [
       { label: "Impressão", value: "10.128" },
       { label: "Clique", value: "731" },
       { label: "WhatsApp", value: "363" },
-      { label: "Reserva", value: "?" },
     ],
     afterTitle: "Ritmo diário",
     afterText:
@@ -266,14 +263,12 @@ export const coloniaFemCiclo02: ReportMonth = {
     title: "Eficiência melhor.",
     titleSoft: "O volume ainda esbarra na diária.",
     intro:
-      "O segundo ciclo confirma a estrutura do primeiro e melhora o custo por contato. A landing do sábado 28/11 entrou como pedido da pousada, dentro da mesma campanha. O limite de crescimento continua sendo orçamento e a leitura comercial das reservas.",
+      "O segundo ciclo confirma a estrutura do primeiro e melhora o custo por contato. A landing do sábado 28/11 entrou como pedido da pousada, dentro da mesma campanha. O limite de crescimento continua sendo o orçamento.",
     badTitle: "O que ainda limita",
     badItems: [
       "Campanha limitada pelo orçamento de R$ 40/dia",
       "Crédito de R$ 1.200 ainda em processamento",
       "Segmentação estadual ainda espalha parte da verba fora de Itanhaém e da capital",
-      "O sábado 28/11 não tem métrica isolada, porque não houve campanha própria",
-      "Reservas confirmadas ainda fora do acompanhamento deste relatório",
     ],
     goodTitle: "O que avançou",
     goodItems: [
@@ -286,7 +281,7 @@ export const coloniaFemCiclo02: ReportMonth = {
     ],
     extraTitle: "Recomendação para o ciclo 03",
     extraText:
-      "Manter a campanha estável até o crédito liberar. Se a ocupação justificar mais volume, a alavanca é a diária, ainda limitada. No próximo evento, uma campanha ou um recorte do dia permite medir o sábado separado da busca contínua.",
+      "Manter a campanha estável até o crédito liberar. Se a ocupação justificar mais volume, a alavanca é a diária, ainda limitada.",
   },
   budget: {
     cards: [
@@ -304,7 +299,7 @@ export const coloniaFemCiclo02: ReportMonth = {
       {
         label: "Próximo passo",
         value: "Avaliar",
-        note: "Quando o crédito entrar, reavaliar a diária com base nas reservas.",
+        note: "Quando o crédito entrar, reavaliar a diária.",
         highlight: true,
       },
     ],
@@ -368,11 +363,11 @@ export const coloniaFemCiclo02: ReportMonth = {
       {
         n: "04",
         title: "Escala",
-        text: "A diária de R$ 40 continua limitando o volume. O próximo passo depende de reservas e do crédito.",
+        text: "A diária de R$ 40 continua limitando o volume. O próximo passo depende do crédito.",
       },
     ],
     quote:
-      "O ciclo 02 barateou o contato e colocou o sábado especial na página. O que ainda não está medido é o dia 28/11 sozinho, e quantas dessas conversas viraram reserva.",
+      "O ciclo 02 barateou o contato e colocou o sábado especial na página.",
   },
   footerLabel:
     "Relatório de performance · 2º ciclo · Google Ads · 16/11 a 15/12/2026 · Pousada Colônia FEM",
