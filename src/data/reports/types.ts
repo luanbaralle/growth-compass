@@ -62,6 +62,16 @@ export type ReportMonth = {
     intro: string;
     items: string[];
   };
+  /** Entrega pontual pedida pelo cliente (ex.: landing de evento). */
+  implementation?: {
+    title: string;
+    titleSoft: string;
+    intro: string;
+    items: { title: string; text: string }[];
+    images: { src: string; alt: string; caption: string }[];
+    measureTitle: string;
+    measureText: string;
+  };
   campaignsNote?: string;
   campaignsIntro?: string;
   campaignsInsight?: string;

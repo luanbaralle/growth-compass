@@ -388,8 +388,14 @@ export function ReportMonthView({
           >
             <Layers className="mt-0.5 h-5 w-5 shrink-0 text-[#8ab4f8]" />
             <p className="text-sm leading-relaxed text-white/55">
-              <span className="font-medium text-white">Duas campanhas ativas:</span>{" "}
-              {month.campaignsNote.replace(/^Duas campanhas ativas:\s*/i, "")}
+              {/^duas campanhas ativas:/i.test(month.campaignsNote) ? (
+                <>
+                  <span className="font-medium text-white">Duas campanhas ativas:</span>{" "}
+                  {month.campaignsNote.replace(/^Duas campanhas ativas:\s*/i, "")}
+                </>
+              ) : (
+                month.campaignsNote
+              )}
             </p>
           </motion.div>
         ) : null}
@@ -454,6 +460,59 @@ export function ReportMonthView({
               </motion.div>
             ))}
           </div>
+        </ReportSection>
+      ) : null}
+
+      {month.implementation ? (
+        <ReportSection
+          eyebrow={`${next()} · Implementação`}
+          title={
+            <>
+              {month.implementation.title} <Soft>{month.implementation.titleSoft}</Soft>
+            </>
+          }
+          intro={month.implementation.intro}
+        >
+          <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_280px]">
+            {month.implementation.images.map((image, i) => (
+              <motion.figure
+                key={image.src}
+                {...fadeUp}
+                transition={{ ...fadeUp.transition, delay: i * 0.08 }}
+                className="overflow-hidden rounded-2xl border border-white/[0.06] bg-white/[0.03]"
+              >
+                <img src={image.src} alt={image.alt} className="w-full" />
+                <figcaption className="border-t border-white/[0.06] px-5 py-3 text-xs leading-relaxed text-white/45">
+                  {image.caption}
+                </figcaption>
+              </motion.figure>
+            ))}
+          </div>
+          <div className="mt-6 grid gap-3 md:grid-cols-3">
+            {month.implementation.items.map((item, i) => (
+              <motion.div
+                key={item.title}
+                {...fadeUp}
+                transition={{ ...fadeUp.transition, delay: i * 0.06 }}
+                className="rounded-2xl border border-white/[0.06] bg-white/[0.03] p-5"
+              >
+                <h3 className="text-sm font-semibold text-white">{item.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-white/55">{item.text}</p>
+              </motion.div>
+            ))}
+          </div>
+          <motion.div
+            {...fadeUp}
+            className="mt-6 rounded-2xl border border-brand/25 bg-brand/[0.08] p-6 md:p-8"
+          >
+            <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-brand">
+              <Sparkles className="h-3.5 w-3.5" />
+              {month.implementation.measureTitle}
+            </div>
+            <p className="mt-3 text-sm leading-relaxed text-white/80 md:text-base">
+              {month.implementation.measureText}
+            </p>
+          </motion.div>
         </ReportSection>
       ) : null}
 
