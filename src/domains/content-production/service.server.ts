@@ -44,6 +44,8 @@ export async function createContentTask(
     briefingReferences?: string;
     briefingCaption?: string;
     briefingRawMaterialUrl?: string;
+    briefingCreativeDirectionUrl?: string;
+    briefingFinalArtUrl?: string;
   },
   authorId: TeamMember | null,
 ) {
@@ -66,6 +68,8 @@ export async function createContentTask(
     briefing_references: input.briefingReferences ?? null,
     briefing_caption: input.briefingCaption ?? null,
     briefing_raw_material_url: input.briefingRawMaterialUrl || null,
+    briefing_creative_direction_url: input.briefingCreativeDirectionUrl || null,
+    briefing_final_art_url: input.briefingFinalArtUrl || null,
     client_approved_at: null,
     client_approved_by: null,
     publication: {},
@@ -99,6 +103,8 @@ export async function updateContentTask(
     briefingReferences: string;
     briefingCaption: string;
     briefingRawMaterialUrl: string;
+    briefingCreativeDirectionUrl: string;
+    briefingFinalArtUrl: string;
     clientApprovedAt: string | null;
     clientApprovedBy: string;
     publication: ContentPublication;
@@ -136,6 +142,12 @@ export async function updateContentTask(
   }
   if (patch.briefingRawMaterialUrl !== undefined) {
     dbPatch.briefing_raw_material_url = patch.briefingRawMaterialUrl || null;
+  }
+  if (patch.briefingCreativeDirectionUrl !== undefined) {
+    dbPatch.briefing_creative_direction_url = patch.briefingCreativeDirectionUrl || null;
+  }
+  if (patch.briefingFinalArtUrl !== undefined) {
+    dbPatch.briefing_final_art_url = patch.briefingFinalArtUrl || null;
   }
   if (patch.clientApprovedAt !== undefined) {
     dbPatch.client_approved_at = patch.clientApprovedAt || null;

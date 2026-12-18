@@ -63,6 +63,8 @@ function buildUpdateEvents(
     briefingReferences: string;
     briefingCaption: string;
     briefingRawMaterialUrl: string;
+    briefingCreativeDirectionUrl: string;
+    briefingFinalArtUrl: string;
     clientApprovedAt: string | null;
     clientApprovedBy: string;
     publication: ContentPublication;
@@ -164,7 +166,12 @@ function buildUpdateEvents(
     (patch.briefingCaption !== undefined &&
       (patch.briefingCaption || null) !== (existing.briefing_caption || null)) ||
     (patch.briefingRawMaterialUrl !== undefined &&
-      (patch.briefingRawMaterialUrl || null) !== (existing.briefing_raw_material_url || null))
+      (patch.briefingRawMaterialUrl || null) !== (existing.briefing_raw_material_url || null)) ||
+    (patch.briefingCreativeDirectionUrl !== undefined &&
+      (patch.briefingCreativeDirectionUrl || null) !==
+        (existing.briefing_creative_direction_url || null)) ||
+    (patch.briefingFinalArtUrl !== undefined &&
+      (patch.briefingFinalArtUrl || null) !== (existing.briefing_final_art_url || null))
   ) {
     events.push({
       type: "briefing_changed",

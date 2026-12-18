@@ -55,6 +55,8 @@ export const createContentTask = createServerFn({ method: "POST" })
           briefingReferences: data.briefingReferences,
           briefingCaption: data.briefingCaption,
           briefingRawMaterialUrl: data.briefingRawMaterialUrl,
+          briefingCreativeDirectionUrl: data.briefingCreativeDirectionUrl,
+          briefingFinalArtUrl: data.briefingFinalArtUrl,
         },
         author,
       );

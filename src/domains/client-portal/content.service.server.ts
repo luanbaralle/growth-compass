@@ -83,8 +83,17 @@ export async function getClientContentDetail(
   const previewFile = pickPreviewFile(files);
   let previewMediaUrl: string | null = null;
   let previewMimeType: string | null = null;
+  let previewEmbed = false;
 
-  if (previewFile?.external_url) {
+  const finalArtPreview = task.briefing_final_art_url
+    ? (await import("@/lib/drive-url")).toDrivePreviewUrl(task.briefing_final_art_url)
+    : null;
+
+  if (finalArtPreview) {
+    previewMediaUrl = finalArtPreview;
+    previewMimeType = "video/mp4";
+    previewEmbed = true;
+  } else if (previewFile?.external_url) {
     const { toDrivePreviewUrl, toDriveOpenUrl } = await import("@/lib/drive-url");
     previewMediaUrl =
       toDrivePreviewUrl(previewFile.external_url) ?? toDriveOpenUrl(previewFile.external_url);
@@ -111,7 +120,8 @@ export async function getClientContentDetail(
     previewChannel: task.channels[0] ?? "instagram",
     previewMediaUrl,
     previewMimeType,
-    previewEmbed: !!(previewFile?.external_url || task.briefing_raw_material_url),
+    previewEmbed:
+      previewEmbed || !!(previewFile?.external_url || task.briefing_raw_material_url),
     clientApprovedAt: task.client_approved_at,
     clientApprovedBy: task.client_approved_by,
   };

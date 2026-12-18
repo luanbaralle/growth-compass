@@ -32,6 +32,8 @@ export function buildDuplicateCreatePayload(task: ContentTaskWithCompany) {
     briefingReferences: task.briefing_references ?? "",
     briefingCaption: task.briefing_caption ?? "",
     briefingRawMaterialUrl: task.briefing_raw_material_url ?? "",
+    briefingCreativeDirectionUrl: task.briefing_creative_direction_url ?? "",
+    briefingFinalArtUrl: task.briefing_final_art_url ?? "",
   };
 }
 

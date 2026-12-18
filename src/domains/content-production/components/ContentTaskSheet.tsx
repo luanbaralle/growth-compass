@@ -1,14 +1,11 @@
 import {
   createContentTask,
   deleteContentTask,
-  getContentTaskFileUrl,
-  listContentTaskFiles,
   updateContentTask,
 } from "@/domains/content-production/api.server";
 import { duplicateContentTask } from "@/domains/content-production/content-task-utils";
 import { ContentChannelBadge } from "@/domains/content-production/components/ContentChannelBadge";
 import { ContentPublicationChannelPreview } from "@/domains/content-production/components/ContentPublicationPreview";
-import { ContentTaskFilesPanel } from "@/domains/content-production/components/ContentTaskFilesPanel";
 import { ContentTaskTimeline } from "@/domains/content-production/components/ContentTaskTimeline";
 import type {
   ContentChannel,
@@ -79,6 +76,7 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
+import { resolveDriveMediaSource } from "@/lib/drive-url";
 import { LinkifiedText } from "@/lib/linkify";
 import {
   Building2,
@@ -90,9 +88,9 @@ import {
   ChevronsUpDown,
   Clapperboard,
   Copy,
+  ExternalLink,
   FileText,
   Film,
-  FolderOpen,
   Image,
   Layers,
   History,
@@ -104,7 +102,7 @@ import {
   Video,
   type LucideIcon,
 } from "lucide-react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 export interface ContentTaskFormValues {
   title: string;
@@ -116,18 +114,43 @@ export interface ContentTaskFormValues {
   productionOwnerId: TeamMember | "";
   companyId: string;
   notes: string;
-  briefingHook: string;
-  briefingScript: string;
-  briefingCta: string;
-  briefingReferences: string;
   briefingCaption: string;
   briefingRawMaterialUrl: string;
+  briefingCreativeDirectionUrl: string;
+  briefingFinalArtUrl: string;
   clientApprovedAt: string;
   clientApprovedBy: string;
   publication: ContentPublication;
 }
 
-type SheetTab = "details" | "briefing" | "files" | "approval" | "publication" | "timeline";
+type SheetTab = "details" | "briefing" | "approval" | "publication" | "timeline";
+
+type PreviewMedia =
+  | { kind: "media"; url: string; mimeType: string | null; embed: boolean }
+  | { kind: "link"; url: string; isFolder: boolean };
+
+function guessMimeFromUrl(url: string): string | null {
+  const path = url.split(/[?#]/)[0].toLowerCase();
+  if (/\.(png|jpe?g|gif|webp|avif)$/.test(path)) return "image/*";
+  if (/\.(mp4|mov|webm|m4v)$/.test(path)) return "video/mp4";
+  return null;
+}
+
+function resolvePreviewMedia(finalArtUrl: string): PreviewMedia | null {
+  const source = resolveDriveMediaSource(finalArtUrl);
+  if (!source) return null;
+  if (source.kind === "embed") {
+    return { kind: "media", url: source.url, mimeType: null, embed: true };
+  }
+  if (source.kind === "folder") {
+    return { kind: "link", url: source.openUrl, isFolder: true };
+  }
+  const mimeType = guessMimeFromUrl(source.openUrl);
+  if (mimeType) {
+    return { kind: "media", url: source.openUrl, mimeType, embed: false };
+  }
+  return { kind: "link", url: source.openUrl, isFolder: false };
+}
 
 const TYPE_ICONS: Record<ContentType, LucideIcon> = {
   video_curto: Video,
@@ -147,12 +170,10 @@ const emptyForm = (defaults?: Partial<ContentTaskFormValues>): ContentTaskFormVa
   productionOwnerId: "",
   companyId: "",
   notes: "",
-  briefingHook: "",
-  briefingScript: "",
-  briefingCta: "",
-  briefingReferences: "",
   briefingCaption: "",
   briefingRawMaterialUrl: "",
+  briefingCreativeDirectionUrl: "",
+  briefingFinalArtUrl: "",
   clientApprovedAt: "",
   clientApprovedBy: "",
   publication: emptyPublication(),
@@ -175,12 +196,10 @@ function taskToForm(task: ContentTaskWithCompany): ContentTaskFormValues {
     productionOwnerId: (task.production_owner_id as TeamMember) ?? "",
     companyId: task.company_id,
     notes: task.notes ?? "",
-    briefingHook: task.briefing_hook ?? "",
-    briefingScript: task.briefing_script ?? "",
-    briefingCta: task.briefing_cta ?? "",
-    briefingReferences: task.briefing_references ?? "",
     briefingCaption: task.briefing_caption ?? "",
     briefingRawMaterialUrl: task.briefing_raw_material_url ?? "",
+    briefingCreativeDirectionUrl: task.briefing_creative_direction_url ?? "",
+    briefingFinalArtUrl: task.briefing_final_art_url ?? "",
     clientApprovedAt: toApprovalDateInput(task.client_approved_at),
     clientApprovedBy: task.client_approved_by ?? "",
     publication: normalizePublication(task.publication),
@@ -222,6 +241,59 @@ function PropertyRow({
   );
 }
 
+function DriveLinkField({
+  id,
+  label,
+  value,
+  onChange,
+  placeholder,
+  help,
+}: {
+  id: string;
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  placeholder: string;
+  help: string;
+}) {
+  const href = value.trim();
+  return (
+    <div className="space-y-2">
+      <Label
+        htmlFor={id}
+        className="text-xs font-semibold uppercase tracking-wide text-muted-foreground"
+      >
+        {label}
+      </Label>
+      <div className="flex items-center gap-2">
+        <Input
+          id={id}
+          type="url"
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          placeholder={placeholder}
+          className="border-border/40 bg-surface/20"
+        />
+        {href && (
+          <Button
+            asChild
+            type="button"
+            variant="ghost"
+            size="icon"
+            className="h-9 w-9 shrink-0 text-muted-foreground hover:text-foreground"
+          >
+            <a href={href} target="_blank" rel="noopener noreferrer" title="Abrir em nova aba">
+              <ExternalLink className="h-4 w-4" />
+              <span className="sr-only">Abrir {label} em nova aba</span>
+            </a>
+          </Button>
+        )}
+      </div>
+      <p className="text-xs text-muted-foreground">{help}</p>
+    </div>
+  );
+}
+
 export function ContentTaskSheet({
   open,
   onOpenChange,
@@ -254,11 +326,10 @@ export function ContentTaskSheet({
   const [notesMode, setNotesMode] = useState<"edit" | "preview">("edit");
   const [sheetTab, setSheetTab] = useState<SheetTab>("details");
   const [timelineKey, setTimelineKey] = useState(0);
-  const [previewMedia, setPreviewMedia] = useState<{
-    url: string;
-    mimeType: string | null;
-    embed?: boolean;
-  } | null>(null);
+  const previewMedia = useMemo(
+    () => resolvePreviewMedia(form.briefingFinalArtUrl),
+    [form.briefingFinalArtUrl],
+  );
 
   const formRef = useRef<HTMLFormElement>(null);
   const titleRef = useRef<HTMLInputElement>(null);
@@ -303,66 +374,6 @@ export function ContentTaskSheet({
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [open, loading, deleting]);
-
-  useEffect(() => {
-    if (!open || sheetTab !== "publication" || !task) {
-      setPreviewMedia(null);
-      return;
-    }
-
-    let cancelled = false;
-
-    async function loadPreviewMedia() {
-      try {
-        const { files } = await listContentTaskFiles({ data: { id: task!.id } });
-        const previewFile =
-          files.find((f) => f.file_type === "thumbnail") ??
-          files.find((f) => f.file_type === "edit") ??
-          files.find((f) => f.external_url) ??
-          files.find(
-            (f) =>
-              f.mime_type?.startsWith("image/") || f.mime_type?.startsWith("video/"),
-          );
-
-        if (previewFile) {
-          const result = await getContentTaskFileUrl({
-            data: { taskId: task!.id, fileId: previewFile.id },
-          });
-          if (!cancelled) {
-            setPreviewMedia({
-              url: result.url,
-              mimeType: previewFile.mime_type,
-              embed: !!result.external,
-            });
-          }
-          return;
-        }
-
-        const rawUrl = task!.briefing_raw_material_url?.trim();
-        if (rawUrl) {
-          const { toDrivePreviewUrl, isGoogleDriveUrl } = await import("@/lib/drive-url");
-          const preview = toDrivePreviewUrl(rawUrl);
-          if (!cancelled) {
-            setPreviewMedia({
-              url: preview ?? rawUrl,
-              mimeType: "video/mp4",
-              embed: isGoogleDriveUrl(rawUrl) || !!preview,
-            });
-          }
-          return;
-        }
-
-        if (!cancelled) setPreviewMedia(null);
-      } catch {
-        if (!cancelled) setPreviewMedia(null);
-      }
-    }
-
-    void loadPreviewMedia();
-    return () => {
-      cancelled = true;
-    };
-  }, [open, sheetTab, task, timelineKey]);
 
   const set = <K extends keyof ContentTaskFormValues>(key: K, value: ContentTaskFormValues[K]) => {
     setForm((prev) => ({ ...prev, [key]: value }));
@@ -429,12 +440,10 @@ export function ContentTaskSheet({
       postDate: form.postDate,
       productionOwnerId: form.productionOwnerId || undefined,
       notes: form.notes,
-      briefingHook: form.briefingHook,
-      briefingScript: form.briefingScript,
-      briefingCta: form.briefingCta,
-      briefingReferences: form.briefingReferences,
       briefingCaption: form.briefingCaption,
       briefingRawMaterialUrl: form.briefingRawMaterialUrl,
+      briefingCreativeDirectionUrl: form.briefingCreativeDirectionUrl,
+      briefingFinalArtUrl: form.briefingFinalArtUrl,
       clientApprovedAt,
       clientApprovedBy: form.clientApprovedBy,
       publication: normalizePublication(form.publication),
@@ -631,13 +640,6 @@ export function ContentTaskSheet({
                       Briefing
                     </TabsTrigger>
                     <TabsTrigger
-                      value="files"
-                      className="rounded-none border-b-2 border-transparent px-3 pb-2.5 pt-1 data-[state=active]:border-brand data-[state=active]:bg-transparent data-[state=active]:shadow-none"
-                    >
-                      <FolderOpen className="mr-1.5 h-3.5 w-3.5" />
-                      Arquivos
-                    </TabsTrigger>
-                    <TabsTrigger
                       value="approval"
                       className="rounded-none border-b-2 border-transparent px-3 pb-2.5 pt-1 data-[state=active]:border-brand data-[state=active]:bg-transparent data-[state=active]:shadow-none"
                     >
@@ -685,43 +687,25 @@ export function ContentTaskSheet({
                   </div>
 
                   <div className="space-y-2">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div>
                       <Label
-                        htmlFor="ct-notes"
+                        htmlFor="ct-caption"
                         className="text-xs font-semibold uppercase tracking-wide text-muted-foreground"
                       >
-                        Textos e observações
+                        Legenda
                       </Label>
-                      {form.notes.trim() && (
-                        <Tabs
-                          value={notesMode}
-                          onValueChange={(v) => setNotesMode(v as "edit" | "preview")}
-                        >
-                          <TabsList className="h-7 bg-surface/40 p-0.5">
-                            <TabsTrigger value="edit" className="h-6 px-2.5 text-[11px]">
-                              Editar
-                            </TabsTrigger>
-                            <TabsTrigger value="preview" className="h-6 px-2.5 text-[11px]">
-                              Visualizar
-                            </TabsTrigger>
-                          </TabsList>
-                        </Tabs>
-                      )}
+                      <p className="mt-1 text-xs text-muted-foreground">
+                        Texto que vai para as redes sociais — alimenta a prévia na aba Publicação.
+                      </p>
                     </div>
-                    {notesMode === "preview" && form.notes.trim() ? (
-                      <div className="min-h-[220px] rounded-lg border border-border/40 bg-surface/20 p-4 text-sm leading-relaxed">
-                        <LinkifiedText text={form.notes} className="text-foreground/90" />
-                      </div>
-                    ) : (
-                      <Textarea
-                        id="ct-notes"
-                        value={form.notes}
-                        onChange={(e) => set("notes", e.target.value)}
-                        placeholder="Roteiro, referências, links, feedback de aprovação..."
-                        rows={10}
-                        className="min-h-[220px] resize-y border-border/40 bg-surface/20 font-mono text-sm leading-relaxed"
-                      />
-                    )}
+                    <Textarea
+                      id="ct-caption"
+                      value={form.briefingCaption}
+                      onChange={(e) => set("briefingCaption", e.target.value)}
+                      placeholder="Escreva a legenda com hashtags, menções e tom da marca..."
+                      rows={10}
+                      className="min-h-[220px] resize-y border-border/40 bg-surface/20 text-sm leading-relaxed"
+                    />
                   </div>
                 </div>
                 </TabsContent>
@@ -729,116 +713,82 @@ export function ContentTaskSheet({
                 {isEdit && (
                   <TabsContent value="briefing" className="mt-0 focus-visible:outline-none focus-visible:ring-0">
                     <div className="space-y-6">
-                      <div className="space-y-3 rounded-lg border border-brand/20 bg-brand/5 p-4">
-                        <div>
+                      <div className="space-y-2">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
                           <Label
-                            htmlFor="ct-caption"
-                            className="text-xs font-semibold uppercase tracking-wide text-foreground"
+                            htmlFor="ct-notes"
+                            className="text-xs font-semibold uppercase tracking-wide text-muted-foreground"
                           >
-                            Legenda da publicação
+                            Observações
                           </Label>
-                          <p className="mt-1 text-xs text-muted-foreground">
-                            Texto que aparece no post nas redes. Separado do hook, roteiro e CTA
-                            internos — alimenta a prévia na aba Publicação.
+                          {form.notes.trim() && (
+                            <Tabs
+                              value={notesMode}
+                              onValueChange={(v) => setNotesMode(v as "edit" | "preview")}
+                            >
+                              <TabsList className="h-7 bg-surface/40 p-0.5">
+                                <TabsTrigger value="edit" className="h-6 px-2.5 text-[11px]">
+                                  Editar
+                                </TabsTrigger>
+                                <TabsTrigger value="preview" className="h-6 px-2.5 text-[11px]">
+                                  Visualizar
+                                </TabsTrigger>
+                              </TabsList>
+                            </Tabs>
+                          )}
+                        </div>
+                        {notesMode === "preview" && form.notes.trim() ? (
+                          <div className="min-h-[180px] rounded-lg border border-border/40 bg-surface/20 p-4 text-sm leading-relaxed">
+                            <LinkifiedText text={form.notes} className="text-foreground/90" />
+                          </div>
+                        ) : (
+                          <Textarea
+                            id="ct-notes"
+                            value={form.notes}
+                            onChange={(e) => set("notes", e.target.value)}
+                            placeholder="Orientações de produção, referências, feedbacks..."
+                            rows={8}
+                            className="min-h-[180px] resize-y border-border/40 bg-surface/20 font-mono text-sm leading-relaxed"
+                          />
+                        )}
+                      </div>
+
+                      <div className="space-y-4 rounded-lg border border-border/40 bg-surface/10 p-4">
+                        <div className="space-y-1">
+                          <p className="text-xs font-semibold uppercase tracking-wide text-foreground">
+                            Links de produção
+                          </p>
+                          <p className="text-xs text-muted-foreground">
+                            Arquivos centralizados no Google Drive (compartilhados com “qualquer
+                            pessoa com o link”).
                           </p>
                         </div>
-                        <Textarea
-                          id="ct-caption"
-                          value={form.briefingCaption}
-                          onChange={(e) => set("briefingCaption", e.target.value)}
-                          placeholder="Escreva a legenda com hashtags, menções e tom da marca..."
-                          rows={6}
-                          className="min-h-[140px] resize-y border-border/40 bg-surface/20 text-sm leading-relaxed"
-                        />
-                      </div>
-
-                      <div className="space-y-1">
-                        <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                          Direção criativa
-                        </p>
-                        <p className="text-xs text-muted-foreground">
-                          Referência interna da produção — não vai direto para a legenda.
-                        </p>
-                      </div>
-
-                      <div className="space-y-2">
-                        <Label htmlFor="ct-hook" className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                          Hook
-                        </Label>
-                        <Textarea
-                          id="ct-hook"
-                          value={form.briefingHook}
-                          onChange={(e) => set("briefingHook", e.target.value)}
-                          placeholder="Abertura que prende atenção nos primeiros segundos..."
-                          rows={3}
-                          className="min-h-[80px] resize-y border-border/40 bg-surface/20 text-sm leading-relaxed"
-                        />
-                      </div>
-                      <div className="space-y-2">
-                        <Label htmlFor="ct-script" className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                          Roteiro
-                        </Label>
-                        <Textarea
-                          id="ct-script"
-                          value={form.briefingScript}
-                          onChange={(e) => set("briefingScript", e.target.value)}
-                          placeholder="Estrutura do vídeo, falas, cenas..."
-                          rows={8}
-                          className="min-h-[180px] resize-y border-border/40 bg-surface/20 font-mono text-sm leading-relaxed"
-                        />
-                      </div>
-                      <div className="space-y-2">
-                        <Label htmlFor="ct-cta" className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                          CTA
-                        </Label>
-                        <Input
-                          id="ct-cta"
-                          value={form.briefingCta}
-                          onChange={(e) => set("briefingCta", e.target.value)}
-                          placeholder="Ex.: Agende pelo link na bio"
-                          className="border-border/40 bg-surface/20"
-                        />
-                      </div>
-                      <div className="space-y-2">
-                        <Label htmlFor="ct-raw-material" className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                          Material bruto (Drive)
-                        </Label>
-                        <Input
+                        <DriveLinkField
                           id="ct-raw-material"
-                          type="url"
+                          label="Material Bruto (Drive)"
                           value={form.briefingRawMaterialUrl}
-                          onChange={(e) => set("briefingRawMaterialUrl", e.target.value)}
-                          placeholder="https://drive.google.com/file/d/..."
-                          className="border-border/40 bg-surface/20"
+                          onChange={(v) => set("briefingRawMaterialUrl", v)}
+                          placeholder="https://drive.google.com/drive/folders/..."
+                          help="Link da pasta de produção no Drive: materiais brutos, assets, capas, etc."
                         />
-                        <p className="text-xs text-muted-foreground">
-                          Cole o link do arquivo no Drive (compartilhado com “qualquer pessoa com o link”).
-                          A prévia de aprovação usa esse link quando não houver upload local.
-                        </p>
-                      </div>
-                      <div className="space-y-2">
-                        <Label htmlFor="ct-references" className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                          Referências
-                        </Label>
-                        <Textarea
-                          id="ct-references"
-                          value={form.briefingReferences}
-                          onChange={(e) => set("briefingReferences", e.target.value)}
-                          placeholder="Links, perfis, vídeos de referência..."
-                          rows={4}
-                          className="min-h-[100px] resize-y border-border/40 bg-surface/20 text-sm leading-relaxed"
+                        <DriveLinkField
+                          id="ct-creative-direction"
+                          label="Direção Criativa (Link)"
+                          value={form.briefingCreativeDirectionUrl}
+                          onChange={(v) => set("briefingCreativeDirectionUrl", v)}
+                          placeholder="https://docs.google.com/document/d/..."
+                          help="Opcional — documento, PDF ou arquivo no Drive quando a peça exigir direção criativa detalhada."
+                        />
+                        <DriveLinkField
+                          id="ct-final-art"
+                          label="Arte Finalizada (Drive)"
+                          value={form.briefingFinalArtUrl}
+                          onChange={(v) => set("briefingFinalArtUrl", v)}
+                          placeholder="https://drive.google.com/file/d/..."
+                          help="Arquivo ou pasta da arte pronta / vídeo editado. Alimenta a mídia da prévia na aba Publicação."
                         />
                       </div>
                     </div>
-                  </TabsContent>
-                )}
-
-                {isEdit && task && (
-                  <TabsContent value="files" className="mt-0 focus-visible:outline-none focus-visible:ring-0">
-                    <ContentTaskFilesPanel
-                      taskId={task.id}
-                      onChanged={() => setTimelineKey((k) => k + 1)}
-                    />
                   </TabsContent>
                 )}
 
@@ -903,8 +853,8 @@ export function ContentTaskSheet({
                   <TabsContent value="publication" className="mt-0 focus-visible:outline-none focus-visible:ring-0">
                     <div className="space-y-4">
                       <p className="text-sm text-muted-foreground">
-                        Registre links e datas de publicação. A prévia usa a legenda do briefing e
-                        os arquivos da tarefa.
+                        Registre links e datas de publicação. A prévia usa a Legenda (aba Detalhes)
+                        e a Arte Finalizada (Drive) da aba Briefing.
                       </p>
                       {form.channels.length === 0 ? (
                         <p className="text-sm text-muted-foreground">Selecione ao menos um canal.</p>
@@ -917,9 +867,13 @@ export function ContentTaskSheet({
                             companyName: selectedCompany?.name ?? "Cliente",
                             title: form.title,
                             briefingCaption: form.briefingCaption,
-                            mediaUrl: previewMedia?.url,
-                            mediaMimeType: previewMedia?.mimeType,
-                            mediaEmbed: previewMedia?.embed,
+                            mediaUrl: previewMedia?.kind === "media" ? previewMedia.url : null,
+                            mediaMimeType:
+                              previewMedia?.kind === "media" ? previewMedia.mimeType : null,
+                            mediaEmbed: previewMedia?.kind === "media" && previewMedia.embed,
+                            mediaLinkUrl: previewMedia?.kind === "link" ? previewMedia.url : null,
+                            mediaLinkIsFolder:
+                              previewMedia?.kind === "link" && previewMedia.isFolder,
                           };
 
                           return (

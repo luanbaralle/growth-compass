@@ -38,3 +38,22 @@ export function toDriveOpenUrl(url: string): string {
   if (id) return `https://drive.google.com/file/d/${id}/view`;
   return url.trim();
 }
+
+export function isDriveFolderUrl(url: string): boolean {
+  return isGoogleDriveUrl(url) && /\/(drive\/(u\/\d+\/)?)?folders\//.test(url.trim());
+}
+
+export type DriveMediaSource =
+  | { kind: "embed"; url: string; openUrl: string }
+  | { kind: "folder"; openUrl: string }
+  | { kind: "link"; openUrl: string };
+
+/** Resolve um link (Drive ou não) para prévia: arquivo → embed, pasta → só abrir. */
+export function resolveDriveMediaSource(url: string): DriveMediaSource | null {
+  const trimmed = url.trim();
+  if (!trimmed) return null;
+  if (isDriveFolderUrl(trimmed)) return { kind: "folder", openUrl: trimmed };
+  const preview = toDrivePreviewUrl(trimmed);
+  if (preview) return { kind: "embed", url: preview, openUrl: toDriveOpenUrl(trimmed) };
+  return { kind: "link", openUrl: trimmed };
+}

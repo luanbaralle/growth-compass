@@ -8,7 +8,7 @@ export type PublicationPreviewInput = {
 export function buildPublicationCaption(input: PublicationPreviewInput): string {
   if (input.briefingCaption.trim()) return input.briefingCaption.trim();
   if (input.title.trim()) return input.title.trim();
-  return "Escreva a legenda na aba Briefing…";
+  return "Escreva a legenda na aba Detalhes…";
 }
 
 export function toSocialHandle(name: string): string {

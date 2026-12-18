@@ -55,6 +55,8 @@ export const createContentTaskSchema = z.object({
   briefingReferences: optionalTextSchema,
   briefingCaption: optionalTextSchema,
   briefingRawMaterialUrl: z.string().max(2000).optional().or(z.literal("")),
+  briefingCreativeDirectionUrl: z.string().max(2000).optional().or(z.literal("")),
+  briefingFinalArtUrl: z.string().max(2000).optional().or(z.literal("")),
   clientApprovedAt: z.string().max(40).optional().or(z.literal("")).nullable(),
   clientApprovedBy: z.string().max(200).optional().or(z.literal("")),
   publication: contentPublicationSchema,

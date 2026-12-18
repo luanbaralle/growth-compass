@@ -52,6 +52,8 @@ export interface ContentTask {
   briefing_references: string | null;
   briefing_caption: string | null;
   briefing_raw_material_url: string | null;
+  briefing_creative_direction_url: string | null;
+  briefing_final_art_url: string | null;
   client_approved_at: string | null;
   client_approved_by: string | null;
   publication: ContentPublication;

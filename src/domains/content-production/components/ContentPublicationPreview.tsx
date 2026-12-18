@@ -12,6 +12,8 @@ import {
 import { cn } from "@/lib/utils";
 import {
   Bookmark,
+  ExternalLink,
+  FolderOpen,
   Heart,
   MessageCircle,
   MoreHorizontal,
@@ -31,6 +33,9 @@ export type PublicationPreviewProps = PublicationPreviewInput & {
   mediaUrl?: string | null;
   mediaMimeType?: string | null;
   mediaEmbed?: boolean;
+  /** Link que não pode ser embutido (ex.: pasta do Drive) — exibido como atalho para abrir. */
+  mediaLinkUrl?: string | null;
+  mediaLinkIsFolder?: boolean;
 };
 
 function Avatar({
@@ -91,6 +96,8 @@ function PlayableMedia({
   mediaUrl,
   mediaMimeType,
   mediaEmbed,
+  mediaLinkUrl,
+  mediaLinkIsFolder,
   contentType,
   channel,
   className,
@@ -99,6 +106,8 @@ function PlayableMedia({
   mediaUrl?: string | null;
   mediaMimeType?: string | null;
   mediaEmbed?: boolean;
+  mediaLinkUrl?: string | null;
+  mediaLinkIsFolder?: boolean;
   contentType: ContentType;
   channel: ContentChannel;
   className?: string;
@@ -180,13 +189,35 @@ function PlayableMedia({
         ) : (
           <img src={mediaUrl} alt="" className="h-full w-full object-cover" />
         )
+      ) : mediaLinkUrl ? (
+        <div className="relative z-10 flex h-full w-full flex-col items-center justify-center gap-3 bg-gradient-to-br from-zinc-800 to-zinc-950 px-4 text-zinc-300">
+          {mediaLinkIsFolder ? (
+            <FolderOpen className="h-8 w-8 text-zinc-400" strokeWidth={1.5} />
+          ) : (
+            <ExternalLink className="h-7 w-7 text-zinc-400" strokeWidth={1.5} />
+          )}
+          <span className="text-center text-[10px] text-zinc-400">
+            {mediaLinkIsFolder
+              ? "A Arte Finalizada aponta para uma pasta do Drive"
+              : "Prévia indisponível para este link"}
+          </span>
+          <a
+            href={mediaLinkUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="pointer-events-auto inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-[11px] font-medium text-white ring-1 ring-white/20 transition-colors hover:bg-white/20"
+          >
+            {mediaLinkIsFolder ? "Abrir pasta no Drive" : "Abrir link"}
+            <ExternalLink className="h-3 w-3" />
+          </a>
+        </div>
       ) : (
         <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-zinc-800 to-zinc-950 text-zinc-400">
           <span className="text-[11px] font-medium uppercase tracking-wide">
             {TYPE_LABELS[contentType]}
           </span>
           <span className="px-4 text-center text-[10px] text-zinc-500">
-            Envie thumbnail/edição ou cole o link do Drive no briefing
+            Cole o link da Arte Finalizada (Drive) na aba Briefing
           </span>
         </div>
       )}
@@ -235,6 +266,8 @@ function InstagramReelsPreview(props: PublicationPreviewProps) {
             mediaUrl={props.mediaUrl}
             mediaMimeType={props.mediaMimeType}
             mediaEmbed={props.mediaEmbed}
+            mediaLinkUrl={props.mediaLinkUrl}
+            mediaLinkIsFolder={props.mediaLinkIsFolder}
             contentType={props.contentType}
             channel="instagram"
             className="max-h-[420px] min-h-[360px]"
@@ -313,6 +346,8 @@ function InstagramFeedPreview(props: PublicationPreviewProps) {
         mediaUrl={props.mediaUrl}
         mediaMimeType={props.mediaMimeType}
         mediaEmbed={props.mediaEmbed}
+        mediaLinkUrl={props.mediaLinkUrl}
+        mediaLinkIsFolder={props.mediaLinkIsFolder}
         contentType={props.contentType}
         channel="instagram"
       />
@@ -374,6 +409,8 @@ function FacebookPreview(props: PublicationPreviewProps) {
         mediaUrl={props.mediaUrl}
         mediaMimeType={props.mediaMimeType}
         mediaEmbed={props.mediaEmbed}
+        mediaLinkUrl={props.mediaLinkUrl}
+        mediaLinkIsFolder={props.mediaLinkIsFolder}
         contentType={props.contentType}
         channel="facebook"
       />
@@ -405,6 +442,8 @@ function YouTubePreview(props: PublicationPreviewProps) {
         mediaUrl={props.mediaUrl}
         mediaMimeType={props.mediaMimeType}
         mediaEmbed={props.mediaEmbed}
+        mediaLinkUrl={props.mediaLinkUrl}
+        mediaLinkIsFolder={props.mediaLinkIsFolder}
         contentType={props.contentType}
         channel="youtube"
       />
@@ -441,7 +480,9 @@ function TikTokPreview(props: PublicationPreviewProps) {
           aspect="portrait"
           mediaUrl={props.mediaUrl}
           mediaMimeType={props.mediaMimeType}
-        mediaEmbed={props.mediaEmbed}
+          mediaEmbed={props.mediaEmbed}
+          mediaLinkUrl={props.mediaLinkUrl}
+          mediaLinkIsFolder={props.mediaLinkIsFolder}
           contentType={props.contentType}
           channel="tiktok"
           className="max-h-[420px] min-h-[360px]"

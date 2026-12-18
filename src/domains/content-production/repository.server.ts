@@ -29,6 +29,8 @@ function mapTaskRow(task: ContentTask & { channel?: string }): ContentTask {
     channels: normalizeChannels(task.channels ?? task.channel),
     publication: normalizePublication(task.publication),
     briefing_raw_material_url: task.briefing_raw_material_url ?? null,
+    briefing_creative_direction_url: task.briefing_creative_direction_url ?? null,
+    briefing_final_art_url: task.briefing_final_art_url ?? null,
   };
 }
 
