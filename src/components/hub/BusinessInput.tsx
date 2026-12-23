@@ -72,7 +72,6 @@ export function BusinessInput({ id, value, onChange }: BusinessInputProps) {
         aria-controls={listId}
         aria-autocomplete="list"
         className="w-full rounded-xl border border-border bg-background px-4 py-3.5 text-sm text-foreground placeholder:text-muted-foreground/60 focus:border-brand/60 focus:outline-none focus:ring-2 focus:ring-brand/20"
-        autoFocus
       />
 
       {showList && (
