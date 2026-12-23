@@ -281,6 +281,8 @@ export interface CaseContentBlock {
 
 export interface Case {
   slug: string;
+  /** Quando true, o case permanece no acervo interno e some da exibição pública. */
+  archived?: boolean;
   title: string;
   subtitle: string;
   client: string;

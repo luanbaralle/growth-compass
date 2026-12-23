@@ -23,7 +23,7 @@ const sections = [
     "Funil de aquisição não é diagrama bonito para apresentação de board — é o mapa operacional de como estranhos se tornam clientes e, depois, fontes de receita recorrente. Sem funil mapeado, marketing vira gasto: você sabe quanto investiu em ads, talvez quantos formulários recebeu, mas não consegue responder onde o dinheiro travou, qual etapa perde mais gente ou qual canal gera clientes — não apenas cliques. Empresas que escalam com previsibilidade tratam o funil como infraestrutura, no mesmo nível de CRM, financeiro e produto.",
   ),
   p(
-    "Neste guia, detalhamos as cinco etapas do funil de aquisição com benchmarks de métricas por fase, o papel do CRM como coluna vertebral, o fluxo prático Google Ads → landing page → CRM → WhatsApp e um exemplo aplicado inspirado em projetos reais como o Studio 21. Se você lidera clínica, imobiliária, educação ou serviço local e sente que 'marketing gera lead mas não gera venda', o problema quase sempre está em uma transição específica do funil — e é possível encontrá-la com dados.",
+    "Neste guia, detalhamos as cinco etapas do funil de aquisição com benchmarks de métricas por fase, o papel do CRM como coluna vertebral, o fluxo prático Google Ads → landing page → CRM → WhatsApp e um exemplo aplicado inspirado em projetos reais de serviços locais. Se você lidera clínica, imobiliária, educação ou serviço local e sente que 'marketing gera lead mas não gera venda', o problema quase sempre está em uma transição específica do funil — e é possível encontrá-la com dados.",
   ),
 
   h2("O que é funil de aquisição — e o que não é", "definicao"),
@@ -137,7 +137,7 @@ const sections = [
 
   h2("Exemplo prático: funil de salão premium", "exemplo-pratico"),
   p(
-    "Salão de beleza premium em cidade litorânea — cenário similar ao Studio 21. Antes: dependência de indicação, Instagram sem conversão mensurável, zero previsibilidade de novos clientes. Objetivo: sistema que capture intenção de busca e converta em agendamento.",
+    "Salão de beleza premium em cidade litorânea. Antes: dependência de indicação, Instagram sem conversão mensurável, zero previsibilidade de novos clientes. Objetivo: sistema que capture intenção de busca e converta em agendamento.",
   ),
   h3("Awareness e consideração"),
   p(
@@ -151,15 +151,9 @@ const sections = [
   p(
     "CRM com tag por serviço de interesse. Resposta WhatsApp em até 15 minutos no horário comercial. Pós-atendimento: pedido de review Google + oferta de retorno em 45 dias. LTV aumenta com pacotes e indicação — medido por repeat rate trimestral.",
   ),
-  linkCard({
-    label: "Case Studio 21",
-    href: "/cases/studio21",
-    type: "case",
-    description: "Funil digital completo: Google Ads, landing page e estratégia de conversão.",
-  }),
   quote(
     "O desafio não era aparecer mais. Era criar um sistema que gerasse demanda qualificada — não picos isolados de tráfego.",
-    "Studio 21",
+    "Cliente de serviços locais",
   ),
 
   h2("Como construir seu funil do zero", "construir-funil"),
@@ -276,10 +270,10 @@ export const funilDeAquisicaoGuia: BlogArticle = {
       description: "Funil integrado com campanhas, LP, CRM e automações.",
     },
     {
-      label: "Case Studio 21",
-      href: "/cases/studio21",
+      label: "Cases",
+      href: "/cases",
       type: "case",
-      description: "Funil digital para salão premium — 370+ conversões em 6 meses.",
+      description: "Projetos reais de marketing, tecnologia e crescimento.",
     },
     {
       label: "Tecnologia",

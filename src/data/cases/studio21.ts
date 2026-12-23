@@ -2,7 +2,7 @@ import type { Case } from "@/types/case";
 
 /** Uso interno — status de publicação por item */
 export const studio21CaseDataPolicy = {
-  clientName: "public",
+  clientName: "private",
   landingPage: "pending_authorization",
   funnelStructure: "private",
   quote: "pending_authorization",
@@ -14,6 +14,7 @@ export const studio21CaseDataPolicy = {
 
 export const studio21: Case = {
   slug: "studio21",
+  archived: true,
   title: "Studio 21",
   subtitle: "Landing Page · Google Ads · Estratégia de Conversão · 6 meses.",
   client: "Studio 21 · Itanhaém",

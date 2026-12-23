@@ -6,6 +6,10 @@ import { unip } from "./unip";
 
 const rawCases: Case[] = [coloniaFem, studio21, unip, nobre];
 
+function isPublicCase(caseItem: Case): boolean {
+  return caseItem.archived !== true;
+}
+
 function attachNextProjects(cases: Case[]): Case[] {
   return cases.map((current) => ({
     ...current,
@@ -20,7 +24,13 @@ function attachNextProjects(cases: Case[]): Case[] {
   }));
 }
 
-export const allCases: Case[] = attachNextProjects(rawCases);
+const publicCases = rawCases.filter(isPublicCase);
+
+/** Cases publicados no site. */
+export const allCases: Case[] = attachNextProjects(publicCases);
+
+/** Cases arquivados, fora da exibição pública. */
+export const archivedCases: Case[] = rawCases.filter((c) => c.archived === true);
 
 export function getAllCases(): Case[] {
   return allCases;

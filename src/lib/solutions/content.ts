@@ -324,8 +324,8 @@ export const solutionPages: Record<string, SolutionPageContent> = {
       title: "Cases de aquisição",
       items: [
         { name: "UNIP", description: "Captação de alunos com Google Ads, landing pages e SEO.", tag: "Educação" },
-        { name: "Studio 21", description: "Posicionamento e aquisição com campanhas estratégicas.", tag: "Serviços" },
         { name: "Nobre Imóveis", description: "Campanhas e landing pages para geração de leads imobiliários.", tag: "Imobiliário" },
+        { name: "Pousada Colônia FEM", description: "Landing page e Google Ads para captação de hóspedes em Itanhaém.", tag: "Hospedagem" },
       ],
     },
     faq: [
@@ -416,8 +416,8 @@ export const solutionPages: Record<string, SolutionPageContent> = {
     cases: {
       title: "Cases de demanda",
       items: [
-        { name: "Studio 21", description: "Posicionamento de marca e geração de demanda via Meta.", tag: "Serviços" },
         { name: "Nobre Imóveis", description: "Campanhas de captação de leads para imóveis.", tag: "Imobiliário" },
+        { name: "Pousada Colônia FEM", description: "Conteúdo e campanhas para gerar demanda de hospedagem.", tag: "Hospedagem" },
       ],
     },
     faq: [
@@ -600,8 +600,8 @@ export const solutionPages: Record<string, SolutionPageContent> = {
     cases: {
       title: "Cases de conteúdo",
       items: [
-        { name: "Studio 21", description: "Posicionamento de marca com conteúdo estratégico e campanhas.", tag: "Serviços" },
         { name: "Pousada Colônia FEM", description: "Landing page, vídeo, fotografia e 551 contatos em dois meses de Google Ads.", tag: "Hospedagem" },
+        { name: "Nobre Imóveis", description: "Posicionamento, conteúdo e reputação para imobiliária.", tag: "Imobiliário" },
       ],
     },
     faq: [

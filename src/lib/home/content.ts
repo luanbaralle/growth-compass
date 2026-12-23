@@ -133,13 +133,6 @@ export const projects: HomeProject[] = [
     gradient: "from-blue-950 via-indigo-900 to-slate-900",
   },
   {
-    name: "Studio 21",
-    description: "Posicionamento e aquisição com Google Ads estratégico.",
-    tag: "Beleza",
-    tagTone: "blue",
-    gradient: "from-zinc-900 via-neutral-800 to-amber-950/30",
-  },
-  {
     name: "Colônia FEM",
     description: "Landing page, vídeo, fotografia e captação de contatos em Itanhaém.",
     tag: "Hospedagem",
